@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="6.448" tests="12" skipped="0" failures="0" errors="0" timestamp="2025-08-04T12:44:05.163666800Z">
+<testcase classname="Vaccination Page Login Test" name="Registration with valid details" time="1.727">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify message.........................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with empty email" time="0.475">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify empty email error message.......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with empty age" time="0.419">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify empty age error message.........................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with empty aadhar" time="0.423">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify empty aadhar error message......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with empty gender" time="0.403">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify empty gender error message......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with non-numerical age" time="0.424">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid age error message.......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with non-numerical age" time="0.416">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid aadhar error message....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with invalid email format" time="0.444">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid email format error message..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with non-numerical aadhar" time="0.405">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid email format error message..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with only required fields" time="0.353">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify registration with only required fields..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with special characters in name" time="0.413">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid name error message......................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Vaccination Page Login Test" name="Registration with extremely large age" time="0.416">
+<system-out><![CDATA[
+Given Open the application with browser.....................................passed
+When enter details..........................................................passed
+And click on submit.........................................................passed
+Then verify invalid age range error message.................................passed
+]]></system-out>
+</testcase>
+</testsuite>

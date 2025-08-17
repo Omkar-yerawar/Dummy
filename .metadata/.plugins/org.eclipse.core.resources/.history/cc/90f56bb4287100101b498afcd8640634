@@ -1,0 +1,177 @@
+package sprint2;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import pages.VaccinationPage;
+import setup.DriverSetup;
+import utilsjava.Configreader;
+import io.cucumber.java.en.Then;
+
+public class VaccineStepDefi {
+	
+	WebDriver driver;
+	Configreader reader = new Configreader();
+	VaccinationPage vc;
+	
+	@Given("Open the application with browser")
+	public void open_the_application_with_browser() {
+		
+	   driver = DriverSetup.getWebDriver();
+	   driver.get(reader.getProperty("TEST_URL"));
+	   driver.manage().window().maximize();
+	   
+	   driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+	   
+	   vc = new VaccinationPage(driver);
+	   
+	}
+
+	@When("enter details")
+	public void enter_details(DataTable dataTable) {
+		
+		List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+		
+	    Map<String, String> mp = data.get(0); 
+		
+	    String name = mp.get("name") == null ? "" : mp.get("name");
+	    vc.setName(name);
+	    
+	    String age = mp.get("age") == null ? "" : mp.get("age");
+	    vc.setAge(age);
+
+	    String email = mp.get("email") == null ? "" : mp.get("email");
+	    vc.setEmail(email);
+ 
+	    String mobile = mp.get("mobile") == null ? "" : mp.get("mobile");
+	    vc.setMobileNumber(mobile);
+
+	    String address = mp.get("address") == null ? "" : mp.get("address");
+	    vc.setAddress(address);
+
+	    String aadhar = mp.get("aadhar") == null ? "" : mp.get("aadhar");
+	    vc.setAadhar(aadhar);
+
+	    
+	    String gender = mp.get("gender") == null ? "" : mp.get("gender");
+	    
+	    if(gender.equalsIgnoreCase("male")) {
+	    	vc.setGenderToMale();
+	    }
+	    else if(gender.equalsIgnoreCase("female")) {
+	    	vc.setGenderToFemale();
+	    }
+	    else if(gender.equalsIgnoreCase("others")){
+	    	vc.setGenderToOthers();
+	    }
+	    
+	    
+	    vc.setBPLevel();
+	    vc.setSugarLevel();
+	}
+
+	@When("click on submit")
+	public void click_on_submit() {
+	    vc.clickSubmit();
+	    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+	}
+
+	@Then("verify message")
+	public void verifyResultMessage() {
+		
+		String message = "Your Application submitted Successfully";
+		
+		Assert.assertEquals(vc.getResult(),message);
+	}
+	
+	@Then("verify empty name error message")
+	public void verifyEmptyNameErrorMessage() {
+		String message = "Please enter your name";
+		
+		Assert.assertEquals(vc.getNameErrorMsg(),message);
+	}
+	
+	@Then("verify empty email error message")
+	public void verifyEmptyEmailErrorMessage() {
+	    String message = "Please enter your email id";
+	    Assert.assertEquals(vc.getEmailErrorMsg(),message);
+	}
+
+	@Then("verify empty age error message")
+	public void verifyEmptyAgeErrorMessage() {
+	    String message = "Please enter your age";
+	    Assert.assertEquals(vc.getAgeErrorMsg(),message);
+	}
+
+	@Then("verify empty aadhar error message")
+	public void verifyEmptyAadharErrorMessage() {
+	    String message = "Please Enter Your Adhaar No.";
+	    Assert.assertEquals(vc.getAadharErrorMsg(),message);
+	   
+	}
+	
+	@Then("verify empty gender error message")
+	public void verifyEmptyGenderErrorMessage() {
+	    String message = "Please select gender";
+	    Assert.assertEquals(vc.getGenderErrorMsg(),message);
+	}
+	
+	@Then("verify invalid age error message")
+	public void verifyInvalidAgeErrorMessage() {
+		String message = "Age must be a number";
+		
+		Assert.assertEquals(vc.getAgeErrorMsg(),message);
+	}
+	
+	@Then("verify invalid aadhar error message")
+	public void verifyInvalidAadharErrorMessage() {
+		String message = "Aadhaar number must be 12 digits";
+		
+		Assert.assertEquals(vc.getAadharErrorMsg(),message);
+	}
+	
+	@Then("verify invalid email format error message")
+	public void verifyInvalidEmailFormatErrorMessage() {
+		String message = "Invalid email format";
+		
+		Assert.assertEquals(vc.getEmailErrorMsg(),message);
+	}
+	
+	@Then("verify aadhar contains only numbers")
+	public void verifyAadharContainsOnlyNumbers() {
+		
+		String message = "verify aadhar contains only numbers";
+		
+		Assert.assertEquals(vc.getAadharErrorMsg(),message);
+	}
+	
+	
+	@Then("verify registration with only required fields")
+	public void verifyRegistrationWithOnlyRequiredFields() {
+		
+		String message = "Your Application submitted Successfully";
+			
+		Assert.assertEquals(vc.getResult(),message);
+	}
+
+	@Then("verify invalid name error message")
+	public void verifyInvalidNameErrorMessage() {
+	    String expected = "Name should not contain special characters";
+	    Assert.assertEquals(vc.getNameErrorMsg(), expected);
+	}
+
+	@Then("verify invalid age range error message")
+	public void verifyInvalidAgeRangeErrorMessage() {
+	    String expected = "Age must be between 1 and 150";
+	    Assert.assertEquals(vc.getAgeErrorMsg(), expected);
+	}
+
+	
+}
